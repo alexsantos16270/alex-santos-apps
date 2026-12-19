@@ -624,7 +624,7 @@
     <script type="module">
       import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
       import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-      import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+      import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, doc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
       const firebaseConfig = {
         apiKey: "AIzaSyAVLN4A2-xWwOGrwXLWkXYHU4r_yhjXdi4",
@@ -750,42 +750,9 @@
           card.appendChild(respLabel);
           card.appendChild(resp);
 
-          const statusLabel = document.createElement("label");
-          statusLabel.textContent = "Status";
-          statusLabel.style.marginTop = "14px";
-          const status = document.createElement("select");
-          [["nova", "Nova"], ["respondida", "Respondida"], ["em-andamento", "Em andamento"], ["concluida", "Concluída"]].forEach(([v, t]) => {
-            const o = document.createElement("option");
-            o.value = v;
-            o.textContent = t;
-            status.appendChild(o);
-          });
-          status.value = m.status || "nova";
-          card.appendChild(statusLabel);
-          card.appendChild(status);
 
           const actions = document.createElement("div");
           actions.className = "msg-actions";
-          const saveBtn = document.createElement("button");
-          saveBtn.type = "button";
-          saveBtn.className = "btn btn-main";
-          saveBtn.textContent = "Salvar resposta";
-          saveBtn.addEventListener("click", async () => {
-            saveBtn.disabled = true;
-            saveBtn.textContent = "Salvando…";
-            try {
-              await updateDoc(doc(db, "mensagens", docSnap.id), {
-                resposta: resp.value.trim(),
-                status: status.value,
-                respondidoEm: serverTimestamp()
-              });
-              saveBtn.textContent = "Salvo ✅";
-            } catch (e) {
-              saveBtn.textContent = "Erro ao salvar";
-            } finally {
-              setTimeout(() => { saveBtn.disabled = false; saveBtn.textContent = "Salvar resposta"; }, 1600);
-            }
-          });
           const waBtn = document.createElement("button");
           waBtn.type = "button";
           waBtn.className = "btn btn-whatsapp";
@@ -821,7 +788,6 @@
               alert("Não consegui apagar agora.");
             }
           });
-          actions.appendChild(saveBtn);
           actions.appendChild(waBtn);
           actions.appendChild(delBtn);
           card.appendChild(actions);
