@@ -133,7 +133,7 @@
       .field{margin-bottom:24px}
       label,.field-label{display:block;font-weight:700;margin-bottom:8px;font-size:16px}
       .hint{font-weight:400;color:var(--muted);font-size:14px}
-      input[type="text"],textarea{
+      input[type="text"],input[type="email"],input[type="password"],textarea{
         width:100%;min-height:52px;padding:13px 16px;border-radius:14px;
         border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;
       }
@@ -162,6 +162,17 @@
       .copied.show{display:inline}
       .warn{display:none;margin-top:14px;font-weight:600}
       .warn.show{display:block}
+      .hidden{display:none!important}
+      .admin-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
+      .msg{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+      .msg h3{font-size:20px;margin-bottom:6px}
+      .msg .meta{color:var(--muted);font-size:14px;margin-bottom:12px}
+      .msg p{margin-bottom:8px;white-space:pre-wrap;word-break:break-word}
+      .msg select{width:100%;min-height:52px;padding:13px 16px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
+      .msg-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+      .btn-danger{background:transparent;color:#b3261e;border-color:#b3261e}
+      @media (prefers-color-scheme: dark){.btn-danger{color:#ffb4ab;border-color:#ffb4ab}}
+      .admin-status{font-weight:600;color:var(--muted);margin-top:14px}
 
       /* ---------- FAQ / footer ---------- */
       .faq details{border-bottom:2px solid var(--line);padding:6px 0}
@@ -195,6 +206,7 @@
             <div class="hero-ctas">
               <a class="btn btn-main" href="#ideia">Contar minha ideia</a>
               <a class="btn btn-ghost" href="#o-que-da">Ver o que dá pra fazer</a>
+              <a class="btn btn-ghost" href="#area-alex">Área do Alex</a>
             </div>
             <p class="hero-note">Sem compromisso: primeiro a gente conversa, depois decide.</p>
           </div>
@@ -300,7 +312,7 @@
         <div class="wrap">
           <div class="sec-head">
             <h2>Conta sua ideia</h2>
-            <p>Preenche o que souber — o resto a gente conversa. No final, a mensagem fica pronta pra você copiar e me mandar.</p>
+            <p>Preenche o que souber — o resto a gente conversa. No final, é só enviar que a mensagem cai direto pra mim.</p>
           </div>
 
           <form class="form-shell" id="ideaForm" novalidate>
@@ -360,13 +372,51 @@
             <p class="warn" id="warn">Conta pelo menos um pouquinho da ideia (o que vende ou como imagina) pra mensagem ficar completa. 🙂</p>
 
             <div class="form-actions">
-              <button type="button" class="btn btn-main" id="copyBtn">Copiar mensagem</button>
-              <span class="copied" id="copiedMsg">Copiado! Agora é só colar e me mandar. ✅</span>
+              <button type="button" class="btn btn-main" id="sendBtn">Enviar pro Alex</button>
+              <span class="copied" id="copiedMsg">Enviado! Recebi sua ideia. ✅</span>
             </div>
             <p class="hero-note" style="margin-top:14px">
-              Depois de copiar, me manda no Instagram <strong>@alex7027santos</strong> ou no WhatsApp, se você já tiver meu número.
+              Se preferir, também pode me chamar no Instagram <strong>@alex7027santos</strong>.
             </p>
           </form>
+        </div>
+      </section>
+
+
+      <!-- ÁREA DO ALEX -->
+      <section id="area-alex" style="padding-top:0">
+        <div class="wrap">
+          <div class="sec-head">
+            <h2>Área do Alex</h2>
+            <p>Área restrita pra ler e responder as mensagens dos clientes.</p>
+          </div>
+          <div class="form-shell">
+            <form id="loginForm" novalidate>
+              <div class="two">
+                <div class="field">
+                  <label for="loginEmail">E-mail</label>
+                  <input type="email" id="loginEmail" autocomplete="username" placeholder="Seu e-mail" />
+                </div>
+                <div class="field">
+                  <label for="loginSenha">Senha</label>
+                  <input type="password" id="loginSenha" autocomplete="current-password" placeholder="Sua senha" />
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-main" id="loginBtn">Entrar</button>
+              </div>
+              <p class="warn" id="loginWarn"></p>
+            </form>
+
+            <div id="adminPanel" class="hidden">
+              <div class="admin-top">
+                <h3>Mensagens recebidas</h3>
+                <button type="button" class="btn btn-ghost" id="logoutBtn">Sair</button>
+              </div>
+              <div id="messagesList"></div>
+              <p class="admin-status" id="adminStatus">Carregando mensagens…</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -544,34 +594,234 @@
           el.addEventListener("input", function(){ warn.classList.remove("show"); updatePreview(); });
         });
 
-        document.getElementById("copyBtn").addEventListener("click", function(){
-          if(!hasIdea()){
-            warn.classList.add("show");
-            vende.focus();
-            return;
-          }
-          var text = buildMessage().join("\n");
-          function done(){
-            copiedMsg.classList.add("show");
-          }
-          if(navigator.clipboard && navigator.clipboard.writeText){
-            navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
-          } else {
-            fallback();
-          }
-          function fallback(){
-            var ta = document.createElement("textarea");
-            ta.value = text;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand("copy"); done(); } catch(e) {}
-            document.body.removeChild(ta);
-          }
-        });
+        window.__getIdea = function(){
+          return {
+            hasIdea: hasIdea(),
+            nome: val(nome),
+            negocio: val(negocio),
+            tipo: tipo,
+            vende: val(vende),
+            funcoes: selectedFuncoes(),
+            detalhes: val(detalhes),
+            contato: val(contato),
+            mensagem: buildMessage().join("\n")
+          };
+        };
+        window.__clearIdea = function(){
+          [nome, negocio, vende, detalhes, contato].forEach(function(el){ el.value = ""; });
+          tipo = "";
+          document.querySelectorAll("#tipoChips .chip, #funcoesChips .chip").forEach(function(c){
+            c.setAttribute("aria-pressed", "false");
+          });
+          updatePreview();
+        };
+        window.__focusIdea = function(){ vende.focus(); };
         updatePreview();
       })();
+    </script>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+      import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+      import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, doc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyAVLN4A2-xWwOGrwXLWkXYHU4r_yhjXdi4",
+        authDomain: "alex-santos-apps.firebaseapp.com",
+        projectId: "alex-santos-apps",
+        storageBucket: "alex-santos-apps.firebasestorage.app",
+        messagingSenderId: "393093209990",
+        appId: "1:393093209990:web:453116546ab78e19ffd607"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      const mensagensRef = collection(db, "mensagens");
+
+      const sendBtn = document.getElementById("sendBtn");
+      const sentMsg = document.getElementById("copiedMsg");
+      const warn = document.getElementById("warn");
+
+      sendBtn.addEventListener("click", async () => {
+        const idea = window.__getIdea();
+        if (!idea.hasIdea) {
+          warn.textContent = "Conta pelo menos um pouquinho da ideia (o que vende ou como imagina) pra mensagem ficar completa. 🙂";
+          warn.classList.add("show");
+          window.__focusIdea();
+          return;
+        }
+        warn.classList.remove("show");
+        sentMsg.classList.remove("show");
+        sendBtn.disabled = true;
+        sendBtn.textContent = "Enviando…";
+        try {
+          await addDoc(mensagensRef, {
+            nome: idea.nome,
+            negocio: idea.negocio,
+            tipo: idea.tipo,
+            vende: idea.vende,
+            funcoes: idea.funcoes,
+            detalhes: idea.detalhes,
+            contato: idea.contato,
+            mensagem: idea.mensagem,
+            status: "nova",
+            resposta: "",
+            criadoEm: serverTimestamp()
+          });
+          window.__clearIdea();
+          sentMsg.textContent = "Enviado! Recebi sua ideia. ✅";
+          sentMsg.classList.add("show");
+        } catch (e) {
+          warn.textContent = "Não consegui enviar agora. Confere sua internet e tenta de novo, por favor.";
+          warn.classList.add("show");
+        } finally {
+          sendBtn.disabled = false;
+          sendBtn.textContent = "Enviar pro Alex";
+        }
+      });
+
+      /* ---- Área do Alex ---- */
+      const loginForm = document.getElementById("loginForm");
+      const loginEmail = document.getElementById("loginEmail");
+      const loginSenha = document.getElementById("loginSenha");
+      const loginBtn = document.getElementById("loginBtn");
+      const loginWarn = document.getElementById("loginWarn");
+      const adminPanel = document.getElementById("adminPanel");
+      const messagesList = document.getElementById("messagesList");
+      const adminStatus = document.getElementById("adminStatus");
+      let unsubscribe = null;
+
+      loginForm.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        loginWarn.classList.remove("show");
+        loginBtn.disabled = true;
+        loginBtn.textContent = "Entrando…";
+        try {
+          await signInWithEmailAndPassword(auth, loginEmail.value.trim(), loginSenha.value);
+          loginSenha.value = "";
+        } catch (e) {
+          loginWarn.textContent = "Não consegui entrar. Confere o e-mail e a senha.";
+          loginWarn.classList.add("show");
+        } finally {
+          loginBtn.disabled = false;
+          loginBtn.textContent = "Entrar";
+        }
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+      function fmtDate(ts) {
+        if (!ts || !ts.toDate) return "";
+        return ts.toDate().toLocaleString("pt-BR");
+      }
+
+      function renderMessages(snap) {
+        messagesList.innerHTML = "";
+        if (snap.empty) {
+          adminStatus.textContent = "Nenhuma mensagem ainda.";
+          return;
+        }
+        adminStatus.textContent = snap.size + (snap.size === 1 ? " mensagem." : " mensagens.");
+        snap.forEach((docSnap) => {
+          const m = docSnap.data();
+          const card = document.createElement("article");
+          card.className = "msg";
+
+          const title = document.createElement("h3");
+          title.textContent = m.nome || "Sem nome";
+          card.appendChild(title);
+
+          const meta = document.createElement("p");
+          meta.className = "meta";
+          meta.textContent = [m.negocio, m.tipo, fmtDate(m.criadoEm)].filter(Boolean).join(" · ");
+          card.appendChild(meta);
+
+          const body = document.createElement("p");
+          body.textContent = m.mensagem || [m.vende, m.detalhes, m.contato].filter(Boolean).join("\n");
+          card.appendChild(body);
+
+          const respLabel = document.createElement("label");
+          respLabel.textContent = "Sua resposta";
+          const resp = document.createElement("textarea");
+          resp.value = m.resposta || "";
+          resp.placeholder = "Escreve aqui como você respondeu / vai responder…";
+          card.appendChild(respLabel);
+          card.appendChild(resp);
+
+          const statusLabel = document.createElement("label");
+          statusLabel.textContent = "Status";
+          statusLabel.style.marginTop = "14px";
+          const status = document.createElement("select");
+          [["nova", "Nova"], ["respondida", "Respondida"], ["em-andamento", "Em andamento"], ["concluida", "Concluída"]].forEach(([v, t]) => {
+            const o = document.createElement("option");
+            o.value = v;
+            o.textContent = t;
+            status.appendChild(o);
+          });
+          status.value = m.status || "nova";
+          card.appendChild(statusLabel);
+          card.appendChild(status);
+
+          const actions = document.createElement("div");
+          actions.className = "msg-actions";
+          const saveBtn = document.createElement("button");
+          saveBtn.type = "button";
+          saveBtn.className = "btn btn-main";
+          saveBtn.textContent = "Salvar resposta";
+          saveBtn.addEventListener("click", async () => {
+            saveBtn.disabled = true;
+            saveBtn.textContent = "Salvando…";
+            try {
+              await updateDoc(doc(db, "mensagens", docSnap.id), {
+                resposta: resp.value.trim(),
+                status: status.value,
+                respondidoEm: serverTimestamp()
+              });
+              saveBtn.textContent = "Salvo ✅";
+            } catch (e) {
+              saveBtn.textContent = "Erro ao salvar";
+            } finally {
+              setTimeout(() => { saveBtn.disabled = false; saveBtn.textContent = "Salvar resposta"; }, 1600);
+            }
+          });
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger";
+          delBtn.textContent = "Apagar";
+          delBtn.addEventListener("click", async () => {
+            if (!confirm("Apagar esta mensagem?")) return;
+            delBtn.disabled = true;
+            try {
+              await deleteDoc(doc(db, "mensagens", docSnap.id));
+            } catch (e) {
+              delBtn.disabled = false;
+              alert("Não consegui apagar agora.");
+            }
+          });
+          actions.appendChild(saveBtn);
+          actions.appendChild(delBtn);
+          card.appendChild(actions);
+          messagesList.appendChild(card);
+        });
+      }
+
+      onAuthStateChanged(auth, (user) => {
+        if (unsubscribe) { unsubscribe(); unsubscribe = null; }
+        if (user) {
+          loginForm.classList.add("hidden");
+          adminPanel.classList.remove("hidden");
+          adminStatus.textContent = "Carregando mensagens…";
+          const q = query(mensagensRef, orderBy("criadoEm", "desc"));
+          unsubscribe = onSnapshot(q, renderMessages, () => {
+            adminStatus.textContent = "Não consegui carregar as mensagens. Confere se entrou com o e-mail certo.";
+          });
+        } else {
+          loginForm.classList.remove("hidden");
+          adminPanel.classList.add("hidden");
+          messagesList.innerHTML = "";
+        }
+      });
     </script>
   </body>
 </html>
