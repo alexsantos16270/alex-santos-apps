@@ -170,6 +170,7 @@
       .msg p{margin-bottom:8px;white-space:pre-wrap;word-break:break-word}
       .msg select{width:100%;min-height:52px;padding:13px 16px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
       .msg-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+      .btn-whatsapp{background:#25d366;color:#063b1e}
       .btn-danger{background:transparent;color:#b3261e;border-color:#b3261e}
       @media (prefers-color-scheme: dark){.btn-danger{color:#ffb4ab;border-color:#ffb4ab}}
       .admin-status{font-weight:600;color:var(--muted);margin-top:14px}
@@ -785,6 +786,27 @@
               setTimeout(() => { saveBtn.disabled = false; saveBtn.textContent = "Salvar resposta"; }, 1600);
             }
           });
+          const waBtn = document.createElement("button");
+          waBtn.type = "button";
+          waBtn.className = "btn btn-whatsapp";
+          waBtn.textContent = "Enviar no WhatsApp";
+          waBtn.addEventListener("click", () => {
+            const digits = String(m.contato || "").replace(/\D/g, "");
+            let numero = digits;
+            if (numero.startsWith("0")) numero = numero.replace(/^0+/, "");
+            if (numero.length === 10 || numero.length === 11) numero = "55" + numero;
+            const valido = numero.startsWith("55") && (numero.length === 12 || numero.length === 13);
+            if (!valido) {
+              alert("Esse contato não parece um número de WhatsApp: " + (m.contato || "sem contato") + "\n\nConfere o contato que a pessoa deixou e chama ela por lá.");
+              return;
+            }
+            const texto = resp.value.trim() ||
+              ("Oi" + (m.nome ? ", " + m.nome : "") + "! Sou o Alex Santos. Recebi sua mensagem pelo meu site sobre " +
+               (m.tipo ? m.tipo.toLowerCase() : "sua ideia") +
+               (m.negocio ? " pro negócio " + m.negocio : "") +
+               ". Bora conversar?");
+            window.open("https://wa.me/" + numero + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
+          });
           const delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.className = "btn btn-danger";
@@ -800,6 +822,7 @@
             }
           });
           actions.appendChild(saveBtn);
+          actions.appendChild(waBtn);
           actions.appendChild(delBtn);
           card.appendChild(actions);
           messagesList.appendChild(card);
