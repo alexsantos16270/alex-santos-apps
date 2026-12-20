@@ -461,7 +461,7 @@ footer .admin-link:hover{color:var(--cyan);opacity:1}
     <div class="admin">
       <div id="loginArea">
         <h3>Entrar no painel</h3>
-        <p class="status">versão 5</p>
+        <p class="status">versão 6</p>
 
         <label for="adminEmail">E-mail</label>
         <input type="email" id="adminEmail" autocomplete="username" placeholder="Seu e-mail">
@@ -622,10 +622,25 @@ $("contactForm").addEventListener("submit", async (event) => {
   ].join("\n");
 
   try {
-    await Promise.race([
-      addDoc(mensagensRef, dados),
+    const campos = {};
+    for (const [chave, valor] of Object.entries(dados)) {
+      if (Array.isArray(valor)) campos[chave] = { arrayValue: { values: valor.map(v => ({ stringValue: String(v) })) } };
+      else if (chave === "criadoEm") campos[chave] = { timestampValue: new Date().toISOString() };
+      else campos[chave] = { stringValue: String(valor) };
+    }
+    const resp = await Promise.race([
+      fetch("https://firestore.googleapis.com/v1/projects/" + firebaseConfig.projectId +
+        "/databases/(default)/documents/mensagens?key=" + firebaseConfig.apiKey, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fields: campos })
+      }),
       new Promise((_, reject) => setTimeout(() => reject(new Error("tempo-esgotado")), 15000))
     ]);
+    if (!resp.ok) {
+      const detalhe = await resp.text();
+      throw new Error("http-" + resp.status + " " + detalhe.slice(0, 120));
+    }
     $("contactForm").reset();
     mostrarStatus("formStatus", "Solicitação enviada com sucesso! Obrigado pelo contato.");
   } catch (error) {
