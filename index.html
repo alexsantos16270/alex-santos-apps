@@ -468,6 +468,11 @@ footer .admin-link:hover{color:var(--cyan);opacity:1}
         <label for="adminPassword">Senha</label>
         <input type="password" id="adminPassword" autocomplete="current-password" placeholder="Sua senha">
 
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+          <input type="checkbox" id="showPassword" style="width:auto;margin:0">
+          Mostrar senha
+        </label>
+
         <button class="btn primary" id="loginBtn" type="button">Entrar</button>
         <p id="loginStatus" class="status" aria-live="polite"></p>
       </div>
@@ -500,6 +505,10 @@ footer .admin-link:hover{color:var(--cyan);opacity:1}
 </footer>
 
 <script>
+document.getElementById("showPassword").addEventListener("change", (e) => {
+  document.getElementById("adminPassword").type = e.target.checked ? "text" : "password";
+});
+
 document.getElementById("menuBtn").addEventListener("click", () => {
   document.getElementById("mainNav").classList.toggle("open");
 });
@@ -641,7 +650,7 @@ $("loginBtn").addEventListener("click", async () => {
     mostrarStatus("loginStatus", "Login realizado.");
   } catch (error) {
     console.error(error);
-    mostrarStatus("loginStatus", "E-mail ou senha inválidos.", true);
+    mostrarStatus("loginStatus", "E-mail ou senha inválidos. (" + (error.code || "sem código") + ")", true);
   } finally {
     $("loginBtn").disabled = false;
   }
