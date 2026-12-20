@@ -461,7 +461,7 @@ footer .admin-link:hover{color:var(--cyan);opacity:1}
     <div class="admin">
       <div id="loginArea">
         <h3>Entrar no painel</h3>
-        <p class="status">versão 4</p>
+        <p class="status">versão 5</p>
 
         <label for="adminEmail">E-mail</label>
         <input type="email" id="adminEmail" autocomplete="username" placeholder="Seu e-mail">
@@ -542,7 +542,7 @@ window.addEventListener("hashchange", () => {
 
 <script type="module">
 import { initializeApp } from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
   getFirestore,
@@ -555,7 +555,7 @@ import {
   doc,
   serverTimestamp
 } from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 import {
   getAuth,
@@ -563,7 +563,7 @@ import {
   onAuthStateChanged,
   signOut
 } from
-"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 /* CONFIGURAÇÃO ORIGINAL DO FIREBASE */
 const firebaseConfig = {
@@ -602,10 +602,10 @@ $("contactForm").addEventListener("submit", async (event) => {
     negocio: $("negocio").value.trim(),
     tipo: $("tipo").value,
     vende: $("vende").value.trim(),
-    funcoes: $("funcoes").value.trim(),
+    funcoes: [$("funcoes").value.trim()].filter(Boolean),
     detalhes: $("detalhes").value.trim(),
     contato: $("contato").value.trim(),
-    status: "novo",
+    status: "nova",
     resposta: "",
     criadoEm: serverTimestamp()
   };
@@ -616,18 +616,21 @@ $("contactForm").addEventListener("submit", async (event) => {
     "Negócio: " + (dados.negocio || "Não informado"),
     "Projeto: " + dados.tipo,
     "O que oferece: " + (dados.vende || "Não informado"),
-    "Funções: " + (dados.funcoes || "Não informado"),
+    "Funções: " + (dados.funcoes.join(", ") || "Não informado"),
     "Detalhes: " + (dados.detalhes || "Não informado"),
     "WhatsApp: " + dados.contato
   ].join("\n");
 
   try {
-    await addDoc(mensagensRef, dados);
+    await Promise.race([
+      addDoc(mensagensRef, dados),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("tempo-esgotado")), 15000))
+    ]);
     $("contactForm").reset();
     mostrarStatus("formStatus", "Solicitação enviada com sucesso! Obrigado pelo contato.");
   } catch (error) {
     console.error("Erro ao enviar:", error);
-    mostrarStatus("formStatus", "Não foi possível enviar. Tente novamente.", true);
+    mostrarStatus("formStatus", "Não foi possível enviar. (" + (error.code || error.message || "sem código") + ")", true);
   } finally {
     botao.disabled = false;
     botao.textContent = "Enviar solicitação";
