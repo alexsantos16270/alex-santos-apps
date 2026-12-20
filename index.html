@@ -439,8 +439,8 @@ footer .admin-link:hover{color:var(--cyan);opacity:1}
       <label for="detalhes">Conte mais detalhes</label>
       <textarea id="detalhes" maxlength="3000" placeholder="Explique sua ideia"></textarea>
 
-      <label for="contato">Seu WhatsApp *</label>
-      <input id="contato" required maxlength="30" placeholder="DDD + número">
+      <label for="whatsappCliente">Seu WhatsApp *</label>
+      <input id="whatsappCliente" required maxlength="30" placeholder="DDD + número">
 
       <button class="btn primary" id="sendBtn" type="submit">
         Enviar solicitação
@@ -461,7 +461,7 @@ footer .admin-link:hover{color:var(--cyan);opacity:1}
     <div class="admin">
       <div id="loginArea">
         <h3>Entrar no painel</h3>
-        <p class="status">versão 6</p>
+        <p class="status">versão 7</p>
 
         <label for="adminEmail">E-mail</label>
         <input type="email" id="adminEmail" autocomplete="username" placeholder="Seu e-mail">
@@ -604,7 +604,7 @@ $("contactForm").addEventListener("submit", async (event) => {
     vende: $("vende").value.trim(),
     funcoes: [$("funcoes").value.trim()].filter(Boolean),
     detalhes: $("detalhes").value.trim(),
-    contato: $("contato").value.trim(),
+    contato: $("whatsappCliente").value.trim(),
     status: "nova",
     resposta: "",
     criadoEm: serverTimestamp()
