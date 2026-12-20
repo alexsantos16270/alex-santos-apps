@@ -1,816 +1,819 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
-    <title>Alex Santos — Apps e Sites para pequenos negócios</title>
-    <meta name="description" content="Conta sua ideia de app ou site para o seu negócio. O Alex tenta montar pra você." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <style>
-      :root{
-        color-scheme: light dark;
-        --bg:#f2f6ef; --surface:#ffffff; --surface2:#e7efe2;
-        --ink:#12261c; --muted:#4c6255; --line:#d3dfcd;
-        --brand:#0b3d2e; --brand-ink:#ffffff; --accent:#ffc531; --accent-ink:#2a1e00;
-        --chip:#ffffff; --chip-on:#0b3d2e; --chip-on-ink:#ffffff;
-        --phone:#0b3d2e; --phone-screen:#fdfefb;
-        --shadow:0 18px 40px rgba(11,61,46,.14);
-      }
-      @media (prefers-color-scheme: dark){
-        :root{
-          --bg:#0d1712; --surface:#16241b; --surface2:#1d2f23;
-          --ink:#eef6ec; --muted:#a9bfa9; --line:#2a3f30;
-          --brand:#ffc531; --brand-ink:#241a00; --accent:#ffc531; --accent-ink:#241a00;
-          --chip:#16241b; --chip-on:#ffc531; --chip-on-ink:#241a00;
-          --phone:#050a07; --phone-screen:#f4f8f0;
-          --shadow:0 18px 40px rgba(0,0,0,.45);
-        }
-      }
-      *{box-sizing:border-box}
-      html{scroll-behavior:smooth}
-      @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important}}
-      body{
-        margin:0; background:var(--bg); color:var(--ink);
-        font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-        font-size:17px; line-height:1.55;
-        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
-      }
-      h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
-      p{margin:0}
-      a{color:inherit}
-      button{font:inherit;cursor:pointer}
-      .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-      section{padding:56px 0}
-      .btn{
-        display:inline-flex;align-items:center;justify-content:center;gap:8px;
-        min-height:52px;padding:12px 24px;border-radius:999px;border:2px solid transparent;
-        font-weight:700;text-decoration:none;transition:transform .15s ease,background .15s ease;
-      }
-      .btn:active{transform:scale(.98)}
-      .btn-main{background:var(--brand);color:var(--brand-ink)}
-      .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-      .btn:focus-visible,.chip:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
-        outline:3px solid var(--accent);outline-offset:2px;
-      }
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="ALX TECH - Tecnologia que transforma ideias em soluções digitais.">
+<title>ALX TECH | Soluções Digitais</title>
 
-      /* ---------- Hero ---------- */
-      .hero{padding:48px 0 40px}
-      .hero-grid{display:grid;gap:40px;align-items:center}
-      @media(min-width:860px){.hero-grid{grid-template-columns:1.15fr .85fr}}
-      .hello{
-        display:inline-block;background:var(--surface2);border:1px solid var(--line);
-        border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--muted);
-        margin-bottom:18px;
-      }
-      h1{font-size:clamp(38px,7vw,62px);font-weight:800}
-      h1 .mark{background:linear-gradient(transparent 62%,var(--accent) 62%);padding:0 2px}
-      .hero-sub{margin-top:18px;font-size:19px;color:var(--muted);max-width:34em}
-      .hero-sub strong{color:var(--ink)}
-      .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-      .hero-note{margin-top:16px;font-size:15px;color:var(--muted)}
+<style>
+:root{
+  --bg:#080d18;
+  --panel:#101a2b;
+  --panel2:#142239;
+  --blue:#2785ff;
+  --cyan:#49d5ff;
+  --white:#f4f8ff;
+  --muted:#9aabc2;
+  --border:#26364e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+button,input,textarea,select{font:inherit}
+.container{width:92%;max-width:1120px;margin:auto}
 
-      /* Phone mockup */
-      .phone-zone{display:flex;flex-direction:column;align-items:center;gap:16px}
-      .phone{
-        width:min(300px,86vw);background:var(--phone);border-radius:40px;padding:12px;
-        box-shadow:var(--shadow);
-      }
-      .screen{background:var(--phone-screen);border-radius:30px;overflow:hidden;color:#12261c;min-height:470px;display:flex;flex-direction:column}
-      .screen-top{background:#0b3d2e;color:#fff;padding:22px 20px 18px}
-      .screen-top .biz{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:22px;line-height:1.15}
-      .screen-top .tag{font-size:13px;opacity:.85;margin-top:4px}
-      .screen-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
-      .item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid #e2eadd;border-radius:14px;padding:12px 14px}
-      .item b{font-size:15px;display:block;line-height:1.3}
-      .item span{font-size:13px;color:#5a6f60}
-      .item .price{font-weight:800;color:#0b3d2e;white-space:nowrap}
-      .screen-cta{margin:4px 16px 18px;background:#ffc531;color:#2a1e00;font-weight:800;text-align:center;border-radius:999px;padding:13px;font-size:15px}
-      .example-tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-      .example-tabs button{
-        min-height:44px;padding:9px 18px;border-radius:999px;border:2px solid var(--line);
-        background:var(--chip);color:var(--ink);font-weight:600;
-      }
-      .example-tabs button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on)}
-      .phone-caption{font-size:14px;color:var(--muted);text-align:center;max-width:30em}
+header{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:rgba(8,13,24,.96);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);
+}
+.nav{
+  min-height:74px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.logo{
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:-1px;
+}
+.logo span{color:var(--cyan)}
+nav{display:flex;gap:23px;align-items:center}
+nav a{font-size:14px;color:var(--muted)}
+nav a:hover{color:var(--cyan)}
+.menu-btn{
+  display:none;
+  background:var(--panel);
+  color:white;
+  border:1px solid var(--border);
+  padding:8px 12px;
+  border-radius:9px;
+  cursor:pointer;
+}
+.hero{padding:90px 0 80px}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:45px;
+  align-items:center;
+}
+.tag{
+  display:inline-block;
+  color:var(--cyan);
+  background:#10243a;
+  border:1px solid #24577b;
+  padding:7px 14px;
+  border-radius:30px;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+h1,h2,h3{line-height:1.2}
+h1{
+  font-size:clamp(39px,6vw,65px);
+  letter-spacing:-2px;
+  margin:23px 0;
+}
+.gradient{color:var(--cyan)}
+p{color:var(--muted)}
+.hero p{font-size:17px;max-width:560px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:13px 20px;
+  border-radius:10px;
+  border:0;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.primary{background:var(--blue);color:white}
+.secondary{
+  background:var(--panel);
+  color:white;
+  border:1px solid var(--border);
+}
+.danger{background:#a52e3c;color:white}
+.visual{
+  min-height:320px;
+  border:1px solid #263d5e;
+  border-radius:25px;
+  background:linear-gradient(145deg,#142e50,#0b1425);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:30px;
+  box-shadow:0 20px 70px #0005;
+}
+.visual strong{
+  font-size:78px;
+  letter-spacing:-5px;
+  color:var(--cyan);
+}
+.visual h2{font-size:35px;letter-spacing:9px}
+.visual p{margin-top:12px}
+section{padding:65px 0}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:32px;margin-bottom:10px}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:25px;
+  transition:.2s;
+}
+.card:hover{border-color:#347fc5;transform:translateY(-3px)}
+.card h3{font-size:19px;margin-bottom:10px}
+.card p{font-size:14px}
+.icon{font-size:31px;margin-bottom:13px}
+.project{border-left:3px solid var(--blue)}
+.steps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.step-number{
+  color:var(--cyan);
+  font-size:25px;
+  font-weight:bold;
+  margin-bottom:10px;
+}
+form{
+  max-width:720px;
+  margin:auto;
+  padding:27px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+}
+label{
+  display:block;
+  color:#dce8f7;
+  font-size:14px;
+  margin-top:12px;
+}
+input,textarea,select{
+  width:100%;
+  padding:13px;
+  margin-top:6px;
+  background:#080f1d;
+  color:white;
+  border:1px solid #30415b;
+  border-radius:9px;
+  outline:none;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--cyan);
+}
+textarea{min-height:110px;resize:vertical}
+form button{margin-top:18px}
+.status{font-size:14px;margin-top:12px}
+.admin{
+  max-width:850px;
+  margin:auto;
+  padding:25px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+}
+.hidden{display:none!important}
+.message{
+  background:#0b1425;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:18px;
+  margin-top:15px;
+}
+.message h3{font-size:17px;margin-bottom:8px}
+.message p{font-size:14px;margin:5px 0;overflow-wrap:anywhere}
+.message textarea{min-height:85px}
+.message-actions{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+.message-actions .btn{font-size:13px;padding:10px 13px}
+.admin-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.empty{
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+}
+footer{
+  padding:35px 0;
+  text-align:center;
+  border-top:1px solid var(--border);
+}
+footer strong{font-size:22px}
+footer p{font-size:13px;margin-top:7px}
+footer .admin-link{
+  display:inline-block;
+  margin-top:14px;
+  font-size:12px;
+  color:var(--muted);
+  opacity:.65;
+}
+footer .admin-link:hover{color:var(--cyan);opacity:1}
+#adminNotice{margin-top:12px}
+@media(max-width:760px){
+  .hero-grid{grid-template-columns:1fr}
+  .cards,.steps{grid-template-columns:1fr}
+  .hero{padding:55px 0}
+  .visual{min-height:230px}
+  .nav{min-height:65px;flex-wrap:wrap}
+  .menu-btn{display:block}
+  nav{
+    display:none;
+    width:100%;
+    padding:0 0 15px;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  nav.open{display:flex}
+  nav a{font-size:15px}
+  .section-title h2{font-size:27px}
+  form,.admin{padding:18px}
+}
+</style>
+</head>
 
-      /* ---------- Sections ---------- */
-      .sec-head{max-width:40em;margin-bottom:32px}
-      h2{font-size:clamp(28px,4.5vw,40px);font-weight:800}
-      .sec-head p{margin-top:10px;color:var(--muted);font-size:18px}
+<body>
 
-      .rows{border-top:2px solid var(--line)}
-      .row{display:grid;gap:6px;padding:24px 4px;border-bottom:2px solid var(--line)}
-      @media(min-width:720px){.row{grid-template-columns:64px 1fr 1.4fr;gap:20px;align-items:baseline}}
-      .row .num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:26px;color:var(--muted)}
-      .row h3{font-size:23px;font-weight:700}
-      .row p{color:var(--muted)}
-      .row p b{color:var(--ink)}
+<header>
+  <div class="container nav">
+    <a class="logo" href="#inicio">ALX <span>TECH</span></a>
 
-      .done-grid{display:grid;gap:16px}
-      @media(min-width:720px){.done-grid{grid-template-columns:1fr 1fr}}
-      .done{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
-      .done .kind{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-      .done h3{font-size:22px;margin:8px 0}
-      .done p{color:var(--muted)}
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
 
-      .steps{display:grid;gap:16px;counter-reset:step}
-      @media(min-width:720px){.steps{grid-template-columns:repeat(3,1fr)}}
-      .step{background:var(--surface2);border-radius:20px;padding:24px}
-      .step .n{
-        width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--brand-ink);
-        display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin-bottom:14px;
-      }
-      .step h3{font-size:20px;margin-bottom:6px}
-      .step p{color:var(--muted)}
+    <nav id="mainNav">
+      <a href="#inicio">Início</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
 
-      /* ---------- Form ---------- */
-      .form-shell{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow)}
-      @media(min-width:720px){.form-shell{padding:36px}}
-      .field{margin-bottom:24px}
-      label,.field-label{display:block;font-weight:700;margin-bottom:8px;font-size:16px}
-      .hint{font-weight:400;color:var(--muted);font-size:14px}
-      input[type="text"],input[type="email"],input[type="password"],textarea{
-        width:100%;min-height:52px;padding:13px 16px;border-radius:14px;
-        border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;
-      }
-      textarea{min-height:120px;resize:vertical}
-      input::placeholder,textarea::placeholder{color:var(--muted);opacity:.8}
-      .chips{display:flex;flex-wrap:wrap;gap:10px}
-      .chip{
-        min-height:48px;padding:11px 18px;border-radius:999px;border:2px solid var(--line);
-        background:var(--chip);color:var(--ink);font-weight:600;transition:background .12s ease,color .12s ease;
-      }
-      .chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on)}
-      .two{display:grid;gap:0 20px}
-      @media(min-width:720px){.two{grid-template-columns:1fr 1fr}}
+<main>
 
-      .preview{
-        background:var(--surface2);border:2px dashed var(--line);border-radius:18px;
-        padding:20px;margin-top:8px;
-      }
-      .preview h3{font-size:18px;margin-bottom:10px}
-      .preview pre{
-        margin:0;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:15.5px;color:var(--ink);
-      }
-      .preview .empty{color:var(--muted)}
-      .form-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;align-items:center}
-      .copied{font-weight:700;color:var(--ink);display:none}
-      .copied.show{display:inline}
-      .warn{display:none;margin-top:14px;font-weight:600}
-      .warn.show{display:block}
-      .hidden{display:none!important}
-      .admin-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:20px}
-      .msg{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
-      .msg h3{font-size:20px;margin-bottom:6px}
-      .msg .meta{color:var(--muted);font-size:14px;margin-bottom:12px}
-      .msg p{margin-bottom:8px;white-space:pre-wrap;word-break:break-word}
-      .msg select{width:100%;min-height:52px;padding:13px 16px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit}
-      .msg-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
-      .btn-whatsapp{background:#25d366;color:#063b1e}
-      .btn-danger{background:transparent;color:#b3261e;border-color:#b3261e}
-      @media (prefers-color-scheme: dark){.btn-danger{color:#ffb4ab;border-color:#ffb4ab}}
-      .admin-status{font-weight:600;color:var(--muted);margin-top:14px}
+<section class="hero" id="inicio">
+  <div class="container hero-grid">
+    <div>
+      <span class="tag">TECNOLOGIA E INOVAÇÃO</span>
+      <h1>Ideias que viram <span class="gradient">soluções digitais.</span></h1>
+      <p>
+        Tecnologia que transforma ideias em soluções.
+        Criamos aplicativos, sites e sistemas para facilitar
+        o dia a dia de pessoas e pequenos negócios.
+      </p>
+      <div class="actions">
+        <a href="#contato" class="btn primary">Solicitar projeto</a>
+        <a href="#projetos" class="btn secondary">Conhecer projetos</a>
+      </div>
+    </div>
 
-      /* ---------- FAQ / footer ---------- */
-      .faq details{border-bottom:2px solid var(--line);padding:6px 0}
-      .faq summary{
-        cursor:pointer;font-weight:700;font-size:18px;padding:14px 4px;min-height:48px;
-        display:flex;align-items:center;list-style:none;
-      }
-      .faq summary::-webkit-details-marker{display:none}
-      .faq summary::after{content:"+";margin-left:auto;font-size:24px;font-weight:800;color:var(--muted);padding-left:16px}
-      .faq details[open] summary::after{content:"–"}
-      .faq details p{color:var(--muted);padding:0 4px 18px;max-width:44em}
-      footer{padding:40px 0 calc(40px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:2px solid var(--line)}
-      .foot{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
-      .foot .name{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px}
-      .foot p{color:var(--muted);font-size:15px}
-    </style>
-  </head>
-  <body>
-    <main>
-      <!-- HERO -->
-      <div class="hero">
-        <div class="wrap hero-grid">
-          <div>
-            <span class="hello">Oi! Eu sou o Alex Santos 👋</span>
-            <h1>Seu negócio merece um <span class="mark">app</span> ou um <span class="mark">site</span>.</h1>
-            <p class="hero-sub">
-              Você me conta como imagina — do seu jeito, sem precisar entender de tecnologia —
-              e <strong>eu tento montar pra você</strong>. Loja, lanchonete, salão, serviço: se tem
-              uma ideia na cabeça, ela pode virar tela no celular dos seus clientes.
-            </p>
-            <div class="hero-ctas">
-              <a class="btn btn-main" href="#ideia">Contar minha ideia</a>
-              <a class="btn btn-ghost" href="#o-que-da">Ver o que dá pra fazer</a>
-              <a class="btn btn-ghost" href="#area-alex">Área do Alex</a>
-            </div>
-            <p class="hero-note">Sem compromisso: primeiro a gente conversa, depois decide.</p>
-          </div>
+    <div class="visual">
+      <div>
+        <strong>ALX</strong>
+        <h2>TECH</h2>
+        <p>Tecnologia que transforma ideias em soluções.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-          <div class="phone-zone">
-            <div class="phone" aria-hidden="true">
-              <div class="screen">
-                <div class="screen-top">
-                  <div class="biz" id="mockBiz">Loja da Maria</div>
-                  <div class="tag" id="mockTag">Roupas e acessórios · aberto até 18h</div>
-                </div>
-                <div class="screen-body" id="mockItems"></div>
-                <div class="screen-cta" id="mockCta">Pedir pelo WhatsApp</div>
-              </div>
-            </div>
-            <div class="example-tabs" role="group" aria-label="Exemplos por tipo de negócio">
-              <button type="button" data-example="loja" aria-pressed="true">Loja</button>
-              <button type="button" data-example="comida" aria-pressed="false">Comida</button>
-              <button type="button" data-example="servico" aria-pressed="false">Serviço</button>
-            </div>
-            <p class="phone-caption">Exemplo de como pode ficar. Toca nos botões pra ver outras ideias — o seu seria do seu jeito.</p>
-          </div>
-        </div>
+<section id="servicos">
+  <div class="container">
+    <div class="section-title">
+      <h2>Nossos serviços</h2>
+      <p>Soluções digitais para suas necessidades.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="icon">📱</div>
+        <h3>Aplicativos</h3>
+        <p>Aplicativos para facilitar tarefas e melhorar experiências.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon">💻</div>
+        <h3>Criação de sites</h3>
+        <p>Sites modernos para apresentar sua empresa e seus serviços.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon">📊</div>
+        <h3>Sistemas</h3>
+        <p>Sistemas de controle, vendas, estoque e organização.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="container">
+    <div class="section-title">
+      <h2>Projetos em desenvolvimento</h2>
+      <p>Conheça algumas das nossas soluções.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card project">
+        <div class="icon">🏃</div>
+        <h3>Caminhada e Corrida</h3>
+        <p>
+          Aplicativo com níveis de treino e relatórios
+          de distância percorrida.
+        </p>
+      </article>
+
+      <article class="card project">
+        <div class="icon">📦</div>
+        <h3>Controle de estoque</h3>
+        <p>
+          Projeto para controle de estoque, vendas
+          e acompanhamento de lucro.
+        </p>
+      </article>
+
+      <article class="card project">
+        <div class="icon">🚀</div>
+        <h3>Novas soluções</h3>
+        <p>
+          Desenvolvimento de novas ideias e ferramentas
+          para pequenos negócios.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="processo">
+  <div class="container">
+    <div class="section-title">
+      <h2>Como funciona</h2>
+      <p>Da ideia à solução digital.</p>
+    </div>
+
+    <div class="steps">
+      <article class="card">
+        <div class="step-number">01</div>
+        <h3>Você apresenta sua ideia</h3>
+        <p>Conte o que precisa e quais problemas deseja resolver.</p>
+      </article>
+
+      <article class="card">
+        <div class="step-number">02</div>
+        <h3>Planejamos a solução</h3>
+        <p>Entendemos suas necessidades e pensamos no projeto.</p>
+      </article>
+
+      <article class="card">
+        <div class="step-number">03</div>
+        <h3>Desenvolvemos</h3>
+        <p>Trabalhamos para transformar sua ideia em realidade.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="container">
+    <div class="section-title">
+      <h2>Vamos tirar sua ideia do papel?</h2>
+      <p>Preencha o formulário para solicitar um projeto.</p>
+    </div>
+
+    <form id="contactForm">
+      <label for="nome">Seu nome *</label>
+      <input id="nome" required maxlength="100" placeholder="Digite seu nome">
+
+      <label for="negocio">Nome do negócio</label>
+      <input id="negocio" maxlength="120" placeholder="Nome da empresa ou negócio">
+
+      <label for="tipo">Tipo de projeto *</label>
+      <select id="tipo" required>
+        <option value="">Selecione</option>
+        <option>Aplicativo</option>
+        <option>Site</option>
+        <option>Sistema</option>
+        <option>Outro</option>
+      </select>
+
+      <label for="vende">O que você vende ou oferece?</label>
+      <input id="vende" maxlength="300" placeholder="Descreva seu negócio">
+
+      <label for="funcoes">Quais funções deseja?</label>
+      <input id="funcoes" maxlength="500" placeholder="Ex.: cadastro, vendas, relatórios">
+
+      <label for="detalhes">Conte mais detalhes</label>
+      <textarea id="detalhes" maxlength="3000" placeholder="Explique sua ideia"></textarea>
+
+      <label for="contato">Seu WhatsApp *</label>
+      <input id="contato" required maxlength="30" placeholder="DDD + número">
+
+      <button class="btn primary" id="sendBtn" type="submit">
+        Enviar solicitação
+      </button>
+
+      <p id="formStatus" class="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section id="admin" class="hidden">
+  <div class="container">
+    <div class="section-title">
+      <h2>Painel administrativo</h2>
+      <p>Acesso restrito à administração.</p>
+    </div>
+
+    <div class="admin">
+      <div id="loginArea">
+        <h3>Entrar no painel</h3>
+
+        <label for="adminEmail">E-mail</label>
+        <input type="email" id="adminEmail" autocomplete="username" placeholder="Seu e-mail">
+
+        <label for="adminPassword">Senha</label>
+        <input type="password" id="adminPassword" autocomplete="current-password" placeholder="Sua senha">
+
+        <button class="btn primary" id="loginBtn" type="button">Entrar</button>
+        <p id="loginStatus" class="status" aria-live="polite"></p>
       </div>
 
-      <!-- O QUE DÁ PRA FAZER -->
-      <section id="o-que-da">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2>O que dá pra fazer</h2>
-            <p>Não sabe se precisa de app ou de site? Não tem problema — conta a ideia que a gente descobre junto.</p>
-          </div>
-          <div class="rows">
-            <div class="row">
-              <div class="num">01</div>
-              <h3>Site do seu negócio</h3>
-              <p>Uma página com <b>seus produtos, preços, fotos e horário</b>, que você manda o link pra quem quiser. O cliente olha, escolhe e chama você.</p>
-            </div>
-            <div class="row">
-              <div class="num">02</div>
-              <h3>App no celular</h3>
-              <p>Um aplicativo de verdade, instalado no celular: <b>cardápio, pedidos, agendamento</b> ou o que seu negócio precisar no dia a dia.</p>
-            </div>
-            <div class="row">
-              <div class="num">03</div>
-              <h3>Controle pra você</h3>
-              <p>Pra organizar a casa: <b>estoque, vendas e lucro do dia e do mês</b>, sem caderninho e sem conta de cabeça.</p>
-            </div>
-          </div>
+      <div id="adminArea" class="hidden">
+        <div class="admin-top">
+          <h3>Mensagens recebidas</h3>
+          <button class="btn secondary" id="logoutBtn" type="button">Sair</button>
         </div>
-      </section>
 
-      <!-- JÁ FIZ -->
-      <section style="padding-top:0">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2>O que eu já montei</h2>
-            <p>Estou começando nessa área e aprendendo a cada projeto — mas já tem coisa pronta e funcionando.</p>
-          </div>
-          <div class="done-grid">
-            <article class="done">
-              <div class="kind">App de celular</div>
-              <h3>Treino de Caminhada e Corrida</h3>
-              <p>App que guia o treino por voz em português — “Corre!”, “Caminha!” — com níveis pra iniciante e quem já corre, GPS marcando os km e relatório da semana. Está em teste fechado na Play Store, a caminho do lançamento.</p>
-            </article>
-            <article class="done">
-              <div class="kind">Controle de negócio</div>
-              <h3>Estoque e lucro pra pequenos negócios</h3>
-              <p>Um protótipo pra quem compra pra revender: cadastra o produto, quanto pagou e por quanto vende, registra a venda (dinheiro, Pix, cartão ou fiado) e vê o lucro do dia e do mês, com alerta quando o estoque está acabando.</p>
-            </article>
-          </div>
+        <p id="adminNotice" class="status"></p>
+        <div id="messagesList">
+          <p class="empty">Carregando mensagens...</p>
         </div>
-      </section>
-
-      <!-- COMO FUNCIONA -->
-      <section style="padding-top:0">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2>Como funciona</h2>
-          </div>
-          <div class="steps">
-            <div class="step">
-              <div class="n">1</div>
-              <h3>Você conta a ideia</h3>
-              <p>Preenche o formulário aqui embaixo do seu jeito. Não precisa saber nome técnico de nada.</p>
-            </div>
-            <div class="step">
-              <div class="n">2</div>
-              <h3>Eu tento montar</h3>
-              <p>Eu estudo sua ideia e monto uma primeira versão pra você ver funcionando e opinar.</p>
-            </div>
-            <div class="step">
-              <div class="n">3</div>
-              <h3>A gente ajusta junto</h3>
-              <p>Você diz o que gostou e o que quer mudar, e a gente vai deixando do jeito do seu negócio.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- FORMULÁRIO -->
-      <section id="ideia" style="padding-top:0">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2>Conta sua ideia</h2>
-            <p>Preenche o que souber — o resto a gente conversa. No final, é só enviar que a mensagem cai direto pra mim.</p>
-          </div>
-
-          <form class="form-shell" id="ideaForm" novalidate>
-            <div class="two">
-              <div class="field">
-                <label for="nome">Seu nome</label>
-                <input type="text" id="nome" name="nome" placeholder="Ex.: Maria" autocomplete="name" />
-              </div>
-              <div class="field">
-                <label for="negocio">Nome do negócio <span class="hint">(se tiver)</span></label>
-                <input type="text" id="negocio" name="negocio" placeholder="Ex.: Loja da Maria" />
-              </div>
-            </div>
-
-            <div class="field">
-              <span class="field-label" id="tipoLabel">Você quer um app ou um site?</span>
-              <div class="chips" role="group" aria-labelledby="tipoLabel" id="tipoChips">
-                <button type="button" class="chip" data-value="Um app de celular" aria-pressed="false">📱 Um app</button>
-                <button type="button" class="chip" data-value="Um site" aria-pressed="false">🌐 Um site</button>
-                <button type="button" class="chip" data-value="Ainda não sei se app ou site" aria-pressed="false">🤔 Ainda não sei</button>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="vende">O que seu negócio vende ou faz?</label>
-              <input type="text" id="vende" name="vende" placeholder="Ex.: vendo roupas femininas e acessórios" />
-            </div>
-
-            <div class="field">
-              <span class="field-label" id="funcoesLabel">O que você quer que ele faça? <span class="hint">(pode marcar vários)</span></span>
-              <div class="chips" role="group" aria-labelledby="funcoesLabel" id="funcoesChips">
-                <button type="button" class="chip" data-value="mostrar produtos e preços" aria-pressed="false">Mostrar produtos e preços</button>
-                <button type="button" class="chip" data-value="receber pedidos" aria-pressed="false">Receber pedidos</button>
-                <button type="button" class="chip" data-value="agendar horário" aria-pressed="false">Agendar horário</button>
-                <button type="button" class="chip" data-value="controlar estoque" aria-pressed="false">Controlar estoque</button>
-                <button type="button" class="chip" data-value="ver vendas e lucro" aria-pressed="false">Ver vendas e lucro</button>
-                <button type="button" class="chip" data-value="mostrar onde fica e horário de funcionamento" aria-pressed="false">Mostrar endereço e horário</button>
-                <button type="button" class="chip" data-value="outra coisa (explico embaixo)" aria-pressed="false">Outra coisa</button>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="detalhes">Conta como você imagina <span class="hint">(do seu jeito mesmo)</span></label>
-              <textarea id="detalhes" name="detalhes" placeholder="Ex.: queria que o cliente visse as peças, escolhesse e já chamasse no meu WhatsApp com o pedido pronto. Também queria anotar o que vendeu no dia…"></textarea>
-            </div>
-
-            <div class="field">
-              <label for="contato">Como falo com você? <span class="hint">(WhatsApp ou Instagram, se quiser deixar)</span></label>
-              <input type="text" id="contato" name="contato" placeholder="Ex.: @minhaloja ou (82) 99999-9999" />
-            </div>
-
-            <div class="preview" aria-live="polite">
-              <h3>Sua mensagem pro Alex</h3>
-              <pre id="previewText"><span class="empty">Vai aparecendo aqui conforme você preenche…</span></pre>
-            </div>
-
-            <p class="warn" id="warn">Conta pelo menos um pouquinho da ideia (o que vende ou como imagina) pra mensagem ficar completa. 🙂</p>
-
-            <div class="form-actions">
-              <button type="button" class="btn btn-main" id="sendBtn">Enviar pro Alex</button>
-              <span class="copied" id="copiedMsg">Enviado! Recebi sua ideia. ✅</span>
-            </div>
-            <p class="hero-note" style="margin-top:14px">
-              Se preferir, também pode me chamar no Instagram <strong>@alex7027santos</strong>.
-            </p>
-          </form>
-        </div>
-      </section>
-
-
-      <!-- ÁREA DO ALEX -->
-      <section id="area-alex" style="padding-top:0">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2>Área do Alex</h2>
-            <p>Área restrita pra ler e responder as mensagens dos clientes. <strong>Versão nova — sem botão Salvar ✅</strong></p>
-          </div>
-          <div class="form-shell">
-            <form id="loginForm" novalidate>
-              <div class="two">
-                <div class="field">
-                  <label for="loginEmail">E-mail</label>
-                  <input type="email" id="loginEmail" autocomplete="username" placeholder="Seu e-mail" />
-                </div>
-                <div class="field">
-                  <label for="loginSenha">Senha</label>
-                  <input type="password" id="loginSenha" autocomplete="current-password" placeholder="Sua senha" />
-                </div>
-              </div>
-              <div class="form-actions">
-                <button type="submit" class="btn btn-main" id="loginBtn">Entrar</button>
-              </div>
-              <p class="warn" id="loginWarn"></p>
-            </form>
-
-            <div id="adminPanel" class="hidden">
-              <div class="admin-top">
-                <h3>Mensagens recebidas</h3>
-                <button type="button" class="btn btn-ghost" id="logoutBtn">Sair</button>
-              </div>
-              <div id="messagesList"></div>
-              <p class="admin-status" id="adminStatus">Carregando mensagens…</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- FAQ -->
-      <section class="faq" style="padding-top:0">
-        <div class="wrap">
-          <div class="sec-head">
-            <h2>Perguntas que o pessoal faz</h2>
-          </div>
-          <details>
-            <summary>Preciso entender de tecnologia?</summary>
-            <p>Não. Você entende do seu negócio, que é o que importa. Me conta o problema do seu jeito — “queria parar de anotar pedido no papel” já é um ótimo começo — e a parte técnica é comigo.</p>
-          </details>
-          <details>
-            <summary>E se eu não souber explicar direito?</summary>
-            <p>Conta do jeito que vier. Se já viu algum app ou site parecido com o que você quer, fala o nome dele. A gente vai conversando até a ideia ficar clara.</p>
-          </details>
-          <details>
-            <summary>Quanto custa?</summary>
-            <p>Depende do tamanho da ideia, então não tem preço tabelado aqui. Primeiro a gente conversa sobre o que você precisa, eu vejo se consigo fazer e a gente combina tudo antes de começar — sem surpresa depois.</p>
-          </details>
-          <details>
-            <summary>Você garante que consegue fazer?</summary>
-            <p>Sendo sincero: estou começando e aprendendo. O que eu prometo é tentar de verdade, mostrar o andamento e ser honesto se algo estiver além do que consigo hoje. Se não der, você fica sabendo logo, sem enrolação.</p>
-          </details>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="wrap foot">
-        <div>
-          <div class="name">Alex Santos</div>
-          <p>Apps e sites para pequenos negócios</p>
-        </div>
-        <p>Instagram: <strong>@alex7027santos</strong></p>
       </div>
-    </footer>
+    </div>
+  </div>
+</section>
 
-    <script>
-      (function(){
-        /* ---- Exemplos no celular ---- */
-        var examples = {
-          loja: {
-            biz: "Loja da Maria",
-            tag: "Roupas e acessórios · aberto até 18h",
-            items: [
-              ["Vestido florido", "Tamanhos P ao GG", "R$ 79,90"],
-              ["Blusa básica", "Várias cores", "R$ 39,90"],
-              ["Brinco artesanal", "Feito à mão", "R$ 19,90"]
-            ],
-            cta: "Pedir pelo WhatsApp"
-          },
-          comida: {
-            biz: "Lanchonete do Zé",
-            tag: "Lanches e sucos · entrega no bairro",
-            items: [
-              ["X-burguer completo", "Com fritas", "R$ 18,00"],
-              ["Pastel de carne", "Frito na hora", "R$ 8,00"],
-              ["Suco de laranja", "500 ml, natural", "R$ 7,00"]
-            ],
-            cta: "Fazer meu pedido"
-          },
-          servico: {
-            biz: "Salão da Ana",
-            tag: "Cabelo e unhas · com hora marcada",
-            items: [
-              ["Corte feminino", "Com escova", "R$ 45,00"],
-              ["Manicure", "Esmaltação inclusa", "R$ 25,00"],
-              ["Hidratação", "Todos os tipos de cabelo", "R$ 60,00"]
-            ],
-            cta: "Agendar horário"
-          }
-        };
-        var mockBiz = document.getElementById("mockBiz");
-        var mockTag = document.getElementById("mockTag");
-        var mockItems = document.getElementById("mockItems");
-        var mockCta = document.getElementById("mockCta");
-        function renderExample(key){
-          var ex = examples[key];
-          mockBiz.textContent = ex.biz;
-          mockTag.textContent = ex.tag;
-          mockCta.textContent = ex.cta;
-          mockItems.innerHTML = "";
-          ex.items.forEach(function(it){
-            var d = document.createElement("div");
-            d.className = "item";
-            var left = document.createElement("div");
-            var b = document.createElement("b"); b.textContent = it[0];
-            var s = document.createElement("span"); s.textContent = it[1];
-            left.appendChild(b); left.appendChild(s);
-            var price = document.createElement("div");
-            price.className = "price"; price.textContent = it[2];
-            d.appendChild(left); d.appendChild(price);
-            mockItems.appendChild(d);
-          });
-        }
-        var tabBtns = document.querySelectorAll(".example-tabs button");
-        tabBtns.forEach(function(btn){
-          btn.addEventListener("click", function(){
-            tabBtns.forEach(function(b){ b.setAttribute("aria-pressed","false"); });
-            btn.setAttribute("aria-pressed","true");
-            renderExample(btn.getAttribute("data-example"));
-          });
-        });
-        renderExample("loja");
+</main>
 
-        /* ---- Formulário ---- */
-        var nome = document.getElementById("nome");
-        var negocio = document.getElementById("negocio");
-        var vende = document.getElementById("vende");
-        var detalhes = document.getElementById("detalhes");
-        var contato = document.getElementById("contato");
-        var preview = document.getElementById("previewText");
-        var warn = document.getElementById("warn");
-        var copiedMsg = document.getElementById("copiedMsg");
-        var tipo = "";
+<footer>
+  <div class="container">
+    <strong>ALX <span class="gradient">TECH</span></strong>
+    <p>Tecnologia que transforma ideias em soluções.</p>
+    <p>Instagram: @alexsantos.oficial</p>
+    <p>© 2026 ALX TECH — Todos os direitos reservados.</p>
+    <a class="admin-link" id="adminLink" href="#admin">Área do Alex</a>
+  </div>
+</footer>
 
-        function setupChips(containerId, single, onChange){
-          var chips = document.querySelectorAll("#" + containerId + " .chip");
-          chips.forEach(function(chip){
-            chip.addEventListener("click", function(){
-              var on = chip.getAttribute("aria-pressed") === "true";
-              if(single){
-                chips.forEach(function(c){ c.setAttribute("aria-pressed","false"); });
-                chip.setAttribute("aria-pressed", on ? "false" : "true");
-                onChange(on ? "" : chip.getAttribute("data-value"));
-              } else {
-                chip.setAttribute("aria-pressed", on ? "false" : "true");
-                onChange();
-              }
-              updatePreview();
-            });
-          });
-          return chips;
-        }
-        setupChips("tipoChips", true, function(v){ tipo = v; });
-        var funcoesChips = setupChips("funcoesChips", false, function(){});
+<script>
+document.getElementById("menuBtn").addEventListener("click", () => {
+  document.getElementById("mainNav").classList.toggle("open");
+});
 
-        function selectedFuncoes(){
-          var out = [];
-          funcoesChips.forEach(function(c){
-            if(c.getAttribute("aria-pressed") === "true") out.push(c.getAttribute("data-value"));
-          });
-          return out;
-        }
-        function val(el){ return el.value.trim(); }
+document.querySelectorAll("#mainNav a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("mainNav").classList.remove("open");
+  });
+});
 
-        function buildMessage(){
-          var lines = [];
-          var intro = "Oi, Alex!";
-          if(val(nome)) intro = "Oi, Alex! Meu nome é " + val(nome) + ".";
-          lines.push(intro);
-          if(val(negocio)) lines.push("Meu negócio é: " + val(negocio) + ".");
-          if(tipo) lines.push("Quero: " + tipo.toLowerCase() + ".");
-          if(val(vende)) lines.push("Meu negócio: " + val(vende) + ".");
-          var f = selectedFuncoes();
-          if(f.length) lines.push("Queria que ele pudesse: " + f.join(", ") + ".");
-          if(val(detalhes)) lines.push("Como eu imagino: " + val(detalhes));
-          if(val(contato)) lines.push("Meu contato: " + val(contato));
-          return lines;
-        }
-        function hasIdea(){
-          return !!(val(vende) || val(detalhes) || selectedFuncoes().length || tipo);
-        }
-        function updatePreview(){
-          copiedMsg.classList.remove("show");
-          if(!hasIdea() && !val(nome) && !val(negocio)){
-            preview.innerHTML = '<span class="empty">Vai aparecendo aqui conforme você preenche…</span>';
-            return;
-          }
-          preview.textContent = buildMessage().join("\n");
-        }
-        [nome, negocio, vende, detalhes, contato].forEach(function(el){
-          el.addEventListener("input", function(){ warn.classList.remove("show"); updatePreview(); });
-        });
+/* PAINEL ESCONDIDO: só aparece pelo link "Área do Alex" ou com #admin na URL */
+function revelarAdmin(rolar) {
+  const secao = document.getElementById("admin");
+  secao.classList.remove("hidden");
+  if (rolar) secao.scrollIntoView({ behavior: "smooth" });
+}
 
-        window.__getIdea = function(){
-          return {
-            hasIdea: hasIdea(),
-            nome: val(nome),
-            negocio: val(negocio),
-            tipo: tipo,
-            vende: val(vende),
-            funcoes: selectedFuncoes(),
-            detalhes: val(detalhes),
-            contato: val(contato),
-            mensagem: buildMessage().join("\n")
-          };
-        };
-        window.__clearIdea = function(){
-          [nome, negocio, vende, detalhes, contato].forEach(function(el){ el.value = ""; });
-          tipo = "";
-          document.querySelectorAll("#tipoChips .chip, #funcoesChips .chip").forEach(function(c){
-            c.setAttribute("aria-pressed", "false");
-          });
-          updatePreview();
-        };
-        window.__focusIdea = function(){ vende.focus(); };
-        updatePreview();
-      })();
-    </script>
+document.getElementById("adminLink").addEventListener("click", (event) => {
+  event.preventDefault();
+  history.replaceState(null, "", "#admin");
+  revelarAdmin(true);
+});
 
-    <script type="module">
-      import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-      import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-      import { getFirestore, collection, addDoc, query, orderBy, onSnapshot, doc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+if (window.location.hash === "#admin") revelarAdmin(true);
 
-      const firebaseConfig = {
-        apiKey: "AIzaSyAVLN4A2-xWwOGrwXLWkXYHU4r_yhjXdi4",
-        authDomain: "alex-santos-apps.firebaseapp.com",
-        projectId: "alex-santos-apps",
-        storageBucket: "alex-santos-apps.firebasestorage.app",
-        messagingSenderId: "393093209990",
-        appId: "1:393093209990:web:453116546ab78e19ffd607"
-      };
+window.addEventListener("hashchange", () => {
+  if (window.location.hash === "#admin") revelarAdmin(true);
+});
+</script>
 
-      const app = initializeApp(firebaseConfig);
-      const auth = getAuth(app);
-      const db = getFirestore(app);
-      const mensagensRef = collection(db, "mensagens");
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 
-      const sendBtn = document.getElementById("sendBtn");
-      const sentMsg = document.getElementById("copiedMsg");
-      const warn = document.getElementById("warn");
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  onSnapshot,
+  query,
+  orderBy,
+  deleteDoc,
+  doc,
+  serverTimestamp
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-      sendBtn.addEventListener("click", async () => {
-        const idea = window.__getIdea();
-        if (!idea.hasIdea) {
-          warn.textContent = "Conta pelo menos um pouquinho da ideia (o que vende ou como imagina) pra mensagem ficar completa. 🙂";
-          warn.classList.add("show");
-          window.__focusIdea();
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+/* CONFIGURAÇÃO ORIGINAL DO FIREBASE */
+const firebaseConfig = {
+  apiKey: "AIzaSyAVLN4A2-xWwOGrwXLWkXHU4r_yhjXdi4",
+  authDomain: "alex-santos-apps.firebaseapp.com",
+  projectId: "alex-santos-apps",
+  storageBucket: "alex-santos-apps.firebasestorage.app",
+  messagingSenderId: "393093209990",
+  appId: "1:393093209990:web:453116546ab78e19ffd607"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+const mensagensRef = collection(db, "mensagens");
+
+const $ = id => document.getElementById(id);
+
+function mostrarStatus(id, texto, erro=false){
+  const el = $(id);
+  el.textContent = texto;
+  el.style.color = erro ? "#ff8585" : "#49d5ff";
+}
+
+/* FORMULÁRIO DO CLIENTE */
+$("contactForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const botao = $("sendBtn");
+  botao.disabled = true;
+  botao.textContent = "Enviando...";
+
+  const dados = {
+    nome: $("nome").value.trim(),
+    negocio: $("negocio").value.trim(),
+    tipo: $("tipo").value,
+    vende: $("vende").value.trim(),
+    funcoes: $("funcoes").value.trim(),
+    detalhes: $("detalhes").value.trim(),
+    contato: $("contato").value.trim(),
+    status: "novo",
+    resposta: "",
+    criadoEm: serverTimestamp()
+  };
+
+  dados.mensagem = [
+    "Solicitação recebida pelo site ALX TECH",
+    "Nome: " + dados.nome,
+    "Negócio: " + (dados.negocio || "Não informado"),
+    "Projeto: " + dados.tipo,
+    "O que oferece: " + (dados.vende || "Não informado"),
+    "Funções: " + (dados.funcoes || "Não informado"),
+    "Detalhes: " + (dados.detalhes || "Não informado"),
+    "WhatsApp: " + dados.contato
+  ].join("\n");
+
+  try {
+    await addDoc(mensagensRef, dados);
+    $("contactForm").reset();
+    mostrarStatus("formStatus", "Solicitação enviada com sucesso! Obrigado pelo contato.");
+  } catch (error) {
+    console.error("Erro ao enviar:", error);
+    mostrarStatus("formStatus", "Não foi possível enviar. Tente novamente.", true);
+  } finally {
+    botao.disabled = false;
+    botao.textContent = "Enviar solicitação";
+  }
+});
+
+/* LOGIN ADMINISTRATIVO */
+$("loginBtn").addEventListener("click", async () => {
+  const email = $("adminEmail").value.trim();
+  const senha = $("adminPassword").value;
+
+  if (!email || !senha) {
+    mostrarStatus("loginStatus", "Informe e-mail e senha.", true);
+    return;
+  }
+
+  $("loginBtn").disabled = true;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, senha);
+    mostrarStatus("loginStatus", "Login realizado.");
+  } catch (error) {
+    console.error(error);
+    mostrarStatus("loginStatus", "E-mail ou senha inválidos.", true);
+  } finally {
+    $("loginBtn").disabled = false;
+  }
+});
+
+/* SAIR DO PAINEL */
+$("logoutBtn").addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+  } catch (error) {
+    console.error(error);
+    mostrarStatus("adminNotice", "Não foi possível sair.", true);
+  }
+});
+
+/* FORMATA O NÚMERO PARA O WHATSAPP */
+function numeroWhatsApp(numero){
+  let n = String(numero || "").replace(/\D/g, "");
+
+  if (n.startsWith("0")) n = n.replace(/^0+/, "");
+  if (n.length === 10 || n.length === 11) n = "55" + n;
+
+  return n;
+}
+
+/* LISTA E AÇÕES DAS MENSAGENS */
+let pararMensagens = null;
+
+function carregarMensagens(){
+  if (pararMensagens) pararMensagens();
+
+  $("messagesList").innerHTML =
+    '<p class="empty">Carregando mensagens...</p>';
+
+  const consulta = query(mensagensRef, orderBy("criadoEm", "desc"));
+
+  pararMensagens = onSnapshot(consulta, (snapshot) => {
+    $("messagesList").innerHTML = "";
+
+    if (snapshot.empty) {
+      $("messagesList").innerHTML =
+        '<p class="empty">Nenhuma mensagem recebida ainda.</p>';
+      return;
+    }
+
+    snapshot.forEach((item) => {
+      const dados = item.data();
+      const id = item.id;
+
+      const card = document.createElement("article");
+      card.className = "message";
+
+      const titulo = document.createElement("h3");
+      titulo.textContent = dados.nome || "Cliente sem nome";
+      card.appendChild(titulo);
+
+      const campos = [
+        ["Negócio", dados.negocio],
+        ["Tipo de projeto", dados.tipo],
+        ["O que oferece", dados.vende],
+        ["Funções desejadas", dados.funcoes],
+        ["Detalhes", dados.detalhes],
+        ["WhatsApp", dados.contato]
+      ];
+
+      campos.forEach(([nome, valor]) => {
+        if (!valor) return;
+
+        const p = document.createElement("p");
+        const strong = document.createElement("strong");
+        strong.textContent = nome + ": ";
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(String(valor)));
+        card.appendChild(p);
+      });
+
+      const respostaLabel = document.createElement("label");
+      respostaLabel.textContent = "Escreva sua resposta para o WhatsApp:";
+      card.appendChild(respostaLabel);
+
+      const resposta = document.createElement("textarea");
+      resposta.placeholder = "Digite sua resposta aqui...";
+      resposta.maxLength = 3000;
+      card.appendChild(resposta);
+
+      const botoes = document.createElement("div");
+      botoes.className = "message-actions";
+
+      const whatsappBtn = document.createElement("button");
+      whatsappBtn.className = "btn primary";
+      whatsappBtn.type = "button";
+      whatsappBtn.textContent = "Responder pelo WhatsApp";
+
+      whatsappBtn.addEventListener("click", () => {
+        const texto = resposta.value.trim();
+        const numero = numeroWhatsApp(dados.contato);
+
+        if (!numero || numero.length < 12) {
+          alert("O número de WhatsApp informado pelo cliente parece inválido. Confira o contato.");
           return;
         }
-        warn.classList.remove("show");
-        sentMsg.classList.remove("show");
-        sendBtn.disabled = true;
-        sendBtn.textContent = "Enviando…";
-        try {
-          await addDoc(mensagensRef, {
-            nome: idea.nome,
-            negocio: idea.negocio,
-            tipo: idea.tipo,
-            vende: idea.vende,
-            funcoes: idea.funcoes,
-            detalhes: idea.detalhes,
-            contato: idea.contato,
-            mensagem: idea.mensagem,
-            status: "nova",
-            resposta: "",
-            criadoEm: serverTimestamp()
-          });
-          window.__clearIdea();
-          sentMsg.textContent = "Enviado! Recebi sua ideia. ✅";
-          sentMsg.classList.add("show");
-        } catch (e) {
-          warn.textContent = "Não consegui enviar agora. Confere sua internet e tenta de novo, por favor.";
-          warn.classList.add("show");
-        } finally {
-          sendBtn.disabled = false;
-          sendBtn.textContent = "Enviar pro Alex";
-        }
-      });
 
-      /* ---- Área do Alex ---- */
-      const loginForm = document.getElementById("loginForm");
-      const loginEmail = document.getElementById("loginEmail");
-      const loginSenha = document.getElementById("loginSenha");
-      const loginBtn = document.getElementById("loginBtn");
-      const loginWarn = document.getElementById("loginWarn");
-      const adminPanel = document.getElementById("adminPanel");
-      const messagesList = document.getElementById("messagesList");
-      const adminStatus = document.getElementById("adminStatus");
-      let unsubscribe = null;
-
-      loginForm.addEventListener("submit", async (ev) => {
-        ev.preventDefault();
-        loginWarn.classList.remove("show");
-        loginBtn.disabled = true;
-        loginBtn.textContent = "Entrando…";
-        try {
-          await signInWithEmailAndPassword(auth, loginEmail.value.trim(), loginSenha.value);
-          loginSenha.value = "";
-        } catch (e) {
-          loginWarn.textContent = "Não consegui entrar. Confere o e-mail e a senha.";
-          loginWarn.classList.add("show");
-        } finally {
-          loginBtn.disabled = false;
-          loginBtn.textContent = "Entrar";
-        }
-      });
-
-      document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
-
-      function fmtDate(ts) {
-        if (!ts || !ts.toDate) return "";
-        return ts.toDate().toLocaleString("pt-BR");
-      }
-
-      function renderMessages(snap) {
-        messagesList.innerHTML = "";
-        if (snap.empty) {
-          adminStatus.textContent = "Nenhuma mensagem ainda.";
+        if (!texto) {
+          alert("Digite uma resposta antes de abrir o WhatsApp.");
+          resposta.focus();
           return;
         }
-        adminStatus.textContent = snap.size + (snap.size === 1 ? " mensagem." : " mensagens.");
-        snap.forEach((docSnap) => {
-          const m = docSnap.data();
-          const card = document.createElement("article");
-          card.className = "msg";
 
-          const title = document.createElement("h3");
-          title.textContent = m.nome || "Sem nome";
-          card.appendChild(title);
+        const url = "https://wa.me/" + numero +
+          "?text=" + encodeURIComponent(texto);
 
-          const meta = document.createElement("p");
-          meta.className = "meta";
-          meta.textContent = [m.negocio, m.tipo, fmtDate(m.criadoEm)].filter(Boolean).join(" · ");
-          card.appendChild(meta);
+        window.open(url, "_blank", "noopener,noreferrer");
 
-          const body = document.createElement("p");
-          body.textContent = m.mensagem || [m.vende, m.detalhes, m.contato].filter(Boolean).join("\n");
-          card.appendChild(body);
+        /* A resposta não é gravada no Firebase. */
+      });
 
-          const respLabel = document.createElement("label");
-          respLabel.textContent = "Sua resposta";
-          const resp = document.createElement("textarea");
-          resp.value = m.resposta || "";
-          resp.placeholder = "Escreve aqui como você respondeu / vai responder…";
-          card.appendChild(respLabel);
-          card.appendChild(resp);
+      const excluirBtn = document.createElement("button");
+      excluirBtn.className = "btn danger";
+      excluirBtn.type = "button";
+      excluirBtn.textContent = "Excluir mensagem";
 
+      excluirBtn.addEventListener("click", async () => {
+        const confirmar = confirm(
+          "Tem certeza que deseja excluir esta mensagem?"
+        );
 
-          const actions = document.createElement("div");
-          actions.className = "msg-actions";
-          const waBtn = document.createElement("button");
-          waBtn.type = "button";
-          waBtn.className = "btn btn-whatsapp";
-          waBtn.textContent = "Enviar no WhatsApp";
-          waBtn.addEventListener("click", () => {
-            const digits = String(m.contato || "").replace(/\D/g, "");
-            let numero = digits;
-            if (numero.startsWith("0")) numero = numero.replace(/^0+/, "");
-            if (numero.length === 10 || numero.length === 11) numero = "55" + numero;
-            const valido = numero.startsWith("55") && (numero.length === 12 || numero.length === 13);
-            if (!valido) {
-              alert("Esse contato não parece um número de WhatsApp: " + (m.contato || "sem contato") + "\n\nConfere o contato que a pessoa deixou e chama ela por lá.");
-              return;
-            }
-            const texto = resp.value.trim() ||
-              ("Oi" + (m.nome ? ", " + m.nome : "") + "! Sou o Alex Santos. Recebi sua mensagem pelo meu site sobre " +
-               (m.tipo ? m.tipo.toLowerCase() : "sua ideia") +
-               (m.negocio ? " pro negócio " + m.negocio : "") +
-               ". Bora conversar?");
-            window.open("https://wa.me/" + numero + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
-          });
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "btn btn-danger";
-          delBtn.textContent = "Apagar";
-          delBtn.addEventListener("click", async () => {
-            if (!confirm("Apagar esta mensagem?")) return;
-            delBtn.disabled = true;
-            try {
-              await deleteDoc(doc(db, "mensagens", docSnap.id));
-            } catch (e) {
-              delBtn.disabled = false;
-              alert("Não consegui apagar agora.");
-            }
-          });
-          actions.appendChild(waBtn);
-          actions.appendChild(delBtn);
-          card.appendChild(actions);
-          messagesList.appendChild(card);
-        });
-      }
+        if (!confirmar) return;
 
-      onAuthStateChanged(auth, (user) => {
-        if (unsubscribe) { unsubscribe(); unsubscribe = null; }
-        if (user) {
-          loginForm.classList.add("hidden");
-          adminPanel.classList.remove("hidden");
-          adminStatus.textContent = "Carregando mensagens…";
-          const q = query(mensagensRef, orderBy("criadoEm", "desc"));
-          unsubscribe = onSnapshot(q, renderMessages, () => {
-            adminStatus.textContent = "Não consegui carregar as mensagens. Confere se entrou com o e-mail certo.";
-          });
-        } else {
-          loginForm.classList.remove("hidden");
-          adminPanel.classList.add("hidden");
-          messagesList.innerHTML = "";
+        excluirBtn.disabled = true;
+
+        try {
+          await deleteDoc(doc(db, "mensagens", id));
+        } catch (error) {
+          console.error(error);
+          alert("Não foi possível excluir. Verifique as permissões do Firebase.");
+          excluirBtn.disabled = false;
         }
       });
-    </script>
-  </body>
+
+      botoes.appendChild(whatsappBtn);
+      botoes.appendChild(excluirBtn);
+      card.appendChild(botoes);
+
+      $("messagesList").appendChild(card);
+    });
+  }, (error) => {
+    console.error("Erro ao carregar mensagens:", error);
+    $("messagesList").innerHTML =
+      '<p class="empty">Erro ao carregar mensagens. Verifique as permissões do Firebase.</p>';
+  });
+}
+
+/* CONTROLE DA SESSÃO */
+onAuthStateChanged(auth, (usuario) => {
+  if (usuario) {
+    $("loginArea").classList.add("hidden");
+    $("adminArea").classList.remove("hidden");
+    mostrarStatus("adminNotice", "Você está conectado ao painel.");
+    carregarMensagens();
+  } else {
+    if (pararMensagens) {
+      pararMensagens();
+      pararMensagens = null;
+    }
+
+    $("adminArea").classList.add("hidden");
+    $("loginArea").classList.remove("hidden");
+    $("adminPassword").value = "";
+    $("messagesList").innerHTML = "";
+  }
+});
+</script>
+
+</body>
 </html>
